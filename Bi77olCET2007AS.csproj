@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{B7F77099-A8DE-48C6-A0D0-7FEBF95F7DCF}</ProjectGuid>
+    <ProjectGuid>{39C8FC1D-A913-9FC3-41CC-0A53818F2C63}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <RootNamespace>Bi77olCET2007AS</RootNamespace>
     <AssemblyName>Bi77olCET2007AS</AssemblyName>
@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BattleSystem.cs" />
     <Compile Include="Character.cs" />
     <Compile Include="CharacterFactory.cs" />
     <Compile Include="Knight.cs" />
@@ -53,6 +54,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Ranger.cs" />
+    <Compile Include="RosterManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
