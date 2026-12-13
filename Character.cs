@@ -13,8 +13,15 @@ namespace Bi77olCET2007AS
         private int health;
         private int attack;
         private int defense;
+        public abstract string SpecialAbility();
 
-
+        protected Character(string name, int health, int attack, int defense)
+        {
+            Name = name;
+            Health = health;
+            Attack = attack;
+            Defense = defense;
+        }
 
         public string Name
         {
@@ -53,20 +60,36 @@ namespace Bi77olCET2007AS
             get { return defense; }
             set
             {
-                if (value < 0 || value > 20)
-                    throw new ArgumentException("Defense must be between 0 and 20.");
+                if (value < 0 || value > 1)
+                    throw new ArgumentException("Defense must be between 0 and 1.");
                 defense = value;
             }
         }
-        public void takeDamage(int damage)
-           // check if the character is defending, if so, reduce the damage by half
-        {
-            int effectiveDamage = damage - Defense;
-            if (effectiveDamage < 0)
-                effectiveDamage = 0;
-            Health -= effectiveDamage;
+        public void takeDamage(int incomingDamage)
+            {
+            int damageDealt;
+            if (Defense == 1)
+            {
+                damageDealt = (int)(incomingDamage * 0.8); // Reduce damage by 20% if defense is active.
+                Defense = 0; // Reset defense after it has been used to reduce damage.
+            }
+            else
+            {
+                damageDealt = incomingDamage;
+            }
+
+            int newHealth = health - damageDealt; //using newHealth to calculate health to prevent health from going below 0, which would be invalid.
+            if (newHealth < 0)
+            {
+                health = 0;
+            }
+            else
+            {
+                health = newHealth;
+            }
+
+
         }
-        public bool IsDefending { get; set; } = false;
 
     }
 
