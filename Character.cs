@@ -13,7 +13,7 @@ namespace Bi77olCET2007AS
         private int health;
         private int attack;
         private int defense;
-        public abstract string SpecialAbility();
+        public abstract string SpecialAbility(Character target); // character target is used over something like npc target so the computer enemy can also inherit from this and reduces repeat code.
 
         protected Character(string name, int health, int attack, int defense)
         {
