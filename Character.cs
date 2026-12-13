@@ -39,8 +39,8 @@ namespace Bi77olCET2007AS
             get { return health; }
             set
             {
-                if (value < 0 || value > 20)
-                    throw new ArgumentException("Health must be between 0 and 20.");
+                if (value < 0)
+                    throw new ArgumentException("Health must be more than 0.");
                 health = value;
             }
         }
@@ -50,8 +50,8 @@ namespace Bi77olCET2007AS
               get { return attack; }
               set
          {
-            if (value < 0 || value > 5)
-                throw new ArgumentException("Attack must be between 0 and 5.");
+            if (value < 0)
+                throw new ArgumentException("Attack must be more than 0.");
             attack = value;
          }
         }
