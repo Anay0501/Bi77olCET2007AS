@@ -13,7 +13,7 @@ namespace Bi77olCET2007AS
         private int health;
         private int attack;
         private int defense;
-        public abstract string SpecialAbility(Character target); // character target is used over something like npc target so the computer enemy can also inherit from this and reduces repeat code.
+        public abstract string SpecialAbility(Character target); // character target is used over something like npc target so the computer enemy can also inherit from this and reduces repeat code as I am just gonna reuse the subclasses for the computer enemy.
 
         protected Character(string name, int health, int attack, int defense)
         {
@@ -34,7 +34,7 @@ namespace Bi77olCET2007AS
             }
         }
 
-        public int Health
+        public int Health 
         {
             get { return health; }
             set
@@ -55,7 +55,7 @@ namespace Bi77olCET2007AS
             attack = value;
          }
         }
-        public int Defense
+        public int Defense // the 0 and 1 values are kinda like an on and off switch.
         {
             get { return defense; }
             set
